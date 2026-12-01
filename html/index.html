@@ -1,0 +1,1087 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>Halden Studio | Architecture &amp; Interior Design</title>
+    <meta name="description" content="Halden Studio designs homes, workplaces and hospitality spaces shaped by light, material and the people who use them.">
+    <meta name="theme-color" content="#141B23">
+
+    <!-- Enables the pre-animation states in hero.css. hero.js removes it if GSAP fails to load. -->
+    <script>document.documentElement.classList.add('js')</script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="../css/style.css" rel="stylesheet">
+</head>
+<body>
+
+<!-- ===================== NAVBAR ===================== -->
+<header class="studio-nav" data-nav>
+    <div class="container d-flex align-items-center justify-content-between">
+        <a class="studio-logo" href="index.html#home" aria-label="Halden Studio, home">
+            <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+                <path d="M7 35V19a13 13 0 0 1 26 0v16"/>
+                <path d="M14 35V20a6 6 0 0 1 12 0v15"/>
+                <path d="M4 35h32"/>
+            </svg>
+            <span>
+                <span class="studio-logo__name">Halden</span>
+                <span class="studio-logo__tag">Architecture &amp; Interiors</span>
+            </span>
+        </a>
+
+        <!-- Desktop menu -->
+        <nav class="d-none d-lg-block" aria-label="Primary">
+            <ul class="studio-nav__list">
+                <li><a class="studio-nav__link is-active" href="index.html#home" aria-current="location">Home</a></li>
+                <li><a class="studio-nav__link" href="index.html#about">About</a></li>
+                <li><a class="studio-nav__link" href="index.html#services">Services</a></li>
+                <li><a class="studio-nav__link" href="index.html#projects">Projects</a></li>
+                <li><a class="studio-nav__link" href="index.html#journal">Journal</a></li>
+                <li><a class="studio-nav__link" href="index.html#contact">Contact</a></li>
+            </ul>
+        </nav>
+
+        <!-- Mobile hamburger -->
+        <button class="nav-toggle d-lg-none" type="button"
+                data-bs-toggle="offcanvas" data-bs-target="#siteMenu"
+                aria-controls="siteMenu" aria-label="Open menu">
+            <span></span><span></span>
+        </button>
+    </div>
+</header>
+
+<!-- Mobile / tablet menu (outside the header so its fixed panel is not trapped by the header transform) -->
+<div class="offcanvas offcanvas-end studio-menu" id="siteMenu" tabindex="-1"
+     aria-labelledby="siteMenuLabel" data-bs-theme="dark">
+    <div class="offcanvas-header">
+        <span class="studio-menu__title" id="siteMenuLabel">Menu</span>
+        <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close menu"></button>
+    </div>
+    <div class="offcanvas-body d-flex flex-column">
+        <ul class="studio-menu__list">
+            <li class="studio-menu__item"><a class="studio-menu__link is-active" href="index.html#home" aria-current="location" data-bs-dismiss="offcanvas">Home</a></li>
+            <li class="studio-menu__item"><a class="studio-menu__link" href="index.html#about" data-bs-dismiss="offcanvas">About</a></li>
+            <li class="studio-menu__item"><a class="studio-menu__link" href="index.html#services" data-bs-dismiss="offcanvas">Services</a></li>
+            <li class="studio-menu__item"><a class="studio-menu__link" href="index.html#projects" data-bs-dismiss="offcanvas">Projects</a></li>
+            <li class="studio-menu__item"><a class="studio-menu__link" href="index.html#journal" data-bs-dismiss="offcanvas">Journal</a></li>
+            <li class="studio-menu__item"><a class="studio-menu__link" href="index.html#contact" data-bs-dismiss="offcanvas">Contact</a></li>
+        </ul>
+        <div class="studio-menu__foot mt-auto">
+            <a class="btn-studio btn-studio--solid w-100" href="index.html#contact" data-bs-dismiss="offcanvas"><span>Book a consultation</span></a>
+            <a class="studio-menu__mail" href="mailto:hello@haldenstudio.com">hello@haldenstudio.com</a>
+        </div>
+    </div>
+</div>
+
+<!-- ===================== HERO ===================== -->
+<section class="hero" id="home" data-hero>
+
+    <!-- Background media: clip-path reveal + parallax.
+         For video, replace the <picture> with:
+         <video class="hero__bg" data-hero-bg data-video-src="video/hero.mp4" poster="img/hero.jpg" muted loop playsinline preload="none"></video> -->
+    <div class="hero__media" aria-hidden="true">
+        <div class="hero__frame" data-hero-frame>
+            <picture>
+                <source media="(max-width: 767.98px)" srcset="../img/banner.png">
+                <img class="hero__bg" data-hero-bg
+                     src="../img/banner.png"
+                     alt="" fetchpriority="high" decoding="async">
+            </picture>
+        </div>
+    </div>
+    <div class="hero__shade" aria-hidden="true"></div>
+
+    <div class="container hero__content" data-hero-content>
+        <div class="row align-items-end gy-5">
+            <div class="col-lg-8">
+                <h1 class="hero__title">
+                    <span class="hero__line"><span data-line>Designing <em>Spaces</em>.</span></span>
+                    <span class="hero__line"><span data-line>Creating <em>Experiences</em>.</span></span>
+                </h1>
+
+                <p class="hero__intro" data-intro>
+                    Halden Studio shapes homes, workplaces and hospitality spaces around light,
+                    material and the way people actually live in them.
+                </p>
+
+                <div class="hero__actions d-grid d-sm-flex gap-3" data-intro>
+                    <a class="btn-studio btn-studio--solid" href="#projects"><span>View our projects</span></a>
+                    <a class="btn-studio btn-studio--ghost" href="#contact"><span>Book a consultation</span></a>
+                </div>
+            </div>
+
+            <div class="col-lg-4 d-none d-lg-block">
+                <figure class="hero__inset" data-hero-inset>
+                    <div class="hero__inset-media" data-inset-media>
+                        <div class="hero__inset-zoom">
+                            <img src="https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=800&q=75"
+                                 alt="Interior of a recently completed residence"
+                                 loading="lazy" decoding="async" data-inset-img>
+                        </div>
+                    </div>
+                    <figcaption data-inset-caption>Aranya Residence, Coimbatore</figcaption>
+                </figure>
+            </div>
+        </div>
+    </div>
+
+    <!-- Animated scroll indicator -->
+    <div class="container hero__foot">
+        <a class="scroll-cue" href="#about" data-scroll-cue>
+            <span class="scroll-cue__track" aria-hidden="true"></span>
+            <span>Scroll to explore</span>
+        </a>
+    </div>
+</section>
+
+<!-- ===================== SECTION 02: STUDIO INTRODUCTION ===================== -->
+<section class="studio-intro-section" id="about" data-studio-intro aria-labelledby="studio-intro-heading">
+    <div class="container">
+        <div class="row align-items-center gy-5">
+
+            <!-- Content -->
+            <div class="col-lg-5">
+                <p class="studio-intro-label" data-si-fade>02 &mdash; ABOUT OUR STUDIO</p>
+
+                <h2 class="studio-intro-title" id="studio-intro-heading" data-si-title>
+                    <span class="studio-intro-line"><span data-si-line>We Create Spaces</span></span>
+                    <span class="studio-intro-line"><span data-si-line>That <em>Inspire</em>.</span></span>
+                </h2>
+
+                <div class="studio-intro-text">
+                    <p data-si-fade>
+                        Halden Studio is an architecture and interior design practice working across
+                        homes, workplaces and hospitality. We begin with the site, the climate and the
+                        people who will use a space, and let those shape every decision that follows.
+                    </p>
+                    <p data-si-fade>
+                        Our philosophy is simple: build less, build better. Calm proportions, honest
+                        materials and natural light do more than ornament ever can.
+                    </p>
+                </div>
+
+                <ul class="studio-intro-principles">
+                    <li class="studio-intro-principle" data-si-fade>
+                        <h3 class="studio-intro-principle-title">Thoughtful Design</h3>
+                        <p class="studio-intro-principle-text">Every plan starts with how you live and work, so each room earns its place.</p>
+                    </li>
+                    <li class="studio-intro-principle" data-si-fade>
+                        <h3 class="studio-intro-principle-title">Timeless Architecture</h3>
+                        <p class="studio-intro-principle-text">Calm proportions and honest materials that age well instead of dating.</p>
+                    </li>
+                    <li class="studio-intro-principle" data-si-fade>
+                        <h3 class="studio-intro-principle-title">Personal Approach</h3>
+                        <p class="studio-intro-principle-text">One senior architect leads your project from first sketch to handover.</p>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Image -->
+            <div class="col-lg-6 offset-lg-1">
+                <figure class="studio-intro-media" data-si-media>
+                    <div class="studio-intro-panel" data-si-panel aria-hidden="true"></div>
+                    <div class="studio-intro-mask" data-si-mask>
+                        <div class="studio-intro-parallax" data-si-parallax>
+                            <div class="studio-intro-zoom">
+                                <img class="studio-intro-image" data-si-image
+                                     src="../img/about.png"
+                                     
+                                     sizes="(min-width: 992px) 50vw, 100vw"
+                                     alt="Contemporary residence designed by Halden Studio"
+                                     loading="lazy" decoding="async">
+                            </div>
+                        </div>
+                    </div>
+                    <figcaption class="studio-intro-caption" data-si-caption>
+                        <span class="studio-intro-caption-name">Marina House</span>
+                        <span>Chennai, 2025</span>
+                    </figcaption>
+                </figure>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- ===================== SECTION 03: FEATURED PROJECTS ===================== -->
+<section class="featured-projects-section" id="projects" data-featured-projects aria-labelledby="featured-projects-heading">
+    <div class="container">
+
+        <!-- Header -->
+        <div class="row align-items-end gy-4 featured-projects-header">
+            <div class="col-lg-7">
+                <p class="featured-projects-label" data-fp-fade>03 &mdash; SELECTED WORKS</p>
+                <h2 class="featured-projects-title" id="featured-projects-heading" data-fp-title>
+                    <span class="featured-projects-line"><span data-fp-line>Spaces That</span></span>
+                    <span class="featured-projects-line"><span data-fp-line><em>Tell Stories</em>.</span></span>
+                </h2>
+            </div>
+            <div class="col-lg-4 offset-lg-1">
+                <p class="featured-projects-intro" data-fp-fade>
+                    Every project is resolved down to the junction, the threshold and the way light
+                    falls at four in the afternoon. Here is a selection of recent homes, workplaces
+                    and hospitality spaces.
+                </p>
+                <a class="featured-projects-link featured-projects-all" href="project_list.html" data-fp-fade>
+                    <span>All projects</span>
+                    <span class="featured-projects-arrow" aria-hidden="true"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h12M10 4l5 5-5 5"/></svg><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h12M10 4l5 5-5 5"/></svg></span>
+                </a>
+            </div>
+        </div>
+
+        <!-- Editorial grid -->
+        <div class="row gx-lg-5 gy-5 featured-projects-grid">
+            <article class="featured-projects-item col-12 col-md-6 col-lg-7" data-fp-item>
+                <a class="featured-projects-card" href="project.html" aria-label="View project: Marina House, Chennai">
+                    <div class="featured-projects-media featured-projects-media--wide" data-fp-media>
+                        <div class="featured-projects-parallax" data-fp-parallax>
+                            <div class="featured-projects-zoom">
+                                <img class="featured-projects-image" data-fp-image
+                                     src="../img/work-1.png"
+                                     sizes="(min-width: 992px) 55vw, (min-width: 768px) 50vw, 100vw"
+                                     alt="Marina House, a residential project in Chennai"
+                                     loading="lazy" decoding="async">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="featured-projects-info" data-fp-info>
+                        <div>
+                            <h3 class="featured-projects-name">Marina House</h3>
+                            <p class="featured-projects-meta"><span>Chennai</span><span>Residential</span></p>
+                        </div>
+                        <span class="featured-projects-link" aria-hidden="true">
+                            <span>View Project</span>
+                            <span class="featured-projects-arrow"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h12M10 4l5 5-5 5"/></svg><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h12M10 4l5 5-5 5"/></svg></span>
+                        </span>
+                    </div>
+                </a>
+            </article>
+
+            <article class="featured-projects-item col-12 col-md-6 col-lg-5 featured-projects-item--drop" data-fp-item data-fp-speed="40">
+                <a class="featured-projects-card" href="project.html" aria-label="View project: The Atrium, Bengaluru">
+                    <div class="featured-projects-media featured-projects-media--tall" data-fp-media>
+                        <div class="featured-projects-parallax" data-fp-parallax>
+                            <div class="featured-projects-zoom">
+                                <img class="featured-projects-image" data-fp-image
+                                     src="../img/work-2.png"
+                                    
+                                     sizes="(min-width: 992px) 55vw, (min-width: 768px) 50vw, 100vw"
+                                     alt="The Atrium, a workplace project in Bengaluru"
+                                     loading="lazy" decoding="async">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="featured-projects-info" data-fp-info>
+                        <div>
+                            <h3 class="featured-projects-name">The Atrium</h3>
+                            <p class="featured-projects-meta"><span>Bengaluru</span><span>Workplace</span></p>
+                        </div>
+                        <span class="featured-projects-link" aria-hidden="true">
+                            <span>View Project</span>
+                            <span class="featured-projects-arrow"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h12M10 4l5 5-5 5"/></svg><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h12M10 4l5 5-5 5"/></svg></span>
+                        </span>
+                    </div>
+                </a>
+            </article>
+
+            <article class="featured-projects-item col-12 col-md-6 col-lg-4" data-fp-item>
+                <a class="featured-projects-card" href="project.html" aria-label="View project: Teak Court, Kochi">
+                    <div class="featured-projects-media featured-projects-media--tall" data-fp-media>
+                        <div class="featured-projects-parallax" data-fp-parallax>
+                            <div class="featured-projects-zoom">
+                                <img class="featured-projects-image" data-fp-image
+                                    src="../img/work-3.png"
+                                     sizes="(min-width: 992px) 55vw, (min-width: 768px) 50vw, 100vw"
+                                     alt="Teak Court, a residential project in Kochi"
+                                     loading="lazy" decoding="async">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="featured-projects-info" data-fp-info>
+                        <div>
+                            <h3 class="featured-projects-name">Teak Court</h3>
+                            <p class="featured-projects-meta"><span>Kochi</span><span>Residential</span></p>
+                        </div>
+                        <span class="featured-projects-link" aria-hidden="true">
+                            <span>View Project</span>
+                            <span class="featured-projects-arrow"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h12M10 4l5 5-5 5"/></svg><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h12M10 4l5 5-5 5"/></svg></span>
+                        </span>
+                    </div>
+                </a>
+            </article>
+
+            <article class="featured-projects-item col-12 col-md-6 col-lg-8 featured-projects-item--drop" data-fp-item data-fp-speed="28">
+                <a class="featured-projects-card" href="project.html" aria-label="View project: Saltwater Villa, Pondicherry">
+                    <div class="featured-projects-media featured-projects-media--landscape" data-fp-media>
+                        <div class="featured-projects-parallax" data-fp-parallax>
+                            <div class="featured-projects-zoom">
+                                <img class="featured-projects-image" data-fp-image
+                                     src="../img/work-4.png"
+                                     sizes="(min-width: 992px) 55vw, (min-width: 768px) 50vw, 100vw"
+                                     alt="Saltwater Villa, a hospitality project in Pondicherry"
+                                     loading="lazy" decoding="async">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="featured-projects-info" data-fp-info>
+                        <div>
+                            <h3 class="featured-projects-name">Saltwater Villa</h3>
+                            <p class="featured-projects-meta"><span>Pondicherry</span><span>Hospitality</span></p>
+                        </div>
+                        <span class="featured-projects-link" aria-hidden="true">
+                            <span>View Project</span>
+                            <span class="featured-projects-arrow"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h12M10 4l5 5-5 5"/></svg><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h12M10 4l5 5-5 5"/></svg></span>
+                        </span>
+                    </div>
+                </a>
+            </article>
+
+            <article class="featured-projects-item col-12 col-md-6 col-lg-5" data-fp-item>
+                <a class="featured-projects-card" href="project.html" aria-label="View project: Loft Nine, Mumbai">
+                    <div class="featured-projects-media featured-projects-media--square" data-fp-media>
+                        <div class="featured-projects-parallax" data-fp-parallax>
+                            <div class="featured-projects-zoom">
+                                <img class="featured-projects-image" data-fp-image
+                                        src="../img/work-5.png"
+                                     sizes="(min-width: 992px) 55vw, (min-width: 768px) 50vw, 100vw"
+                                     alt="Loft Nine, a interior design project in Mumbai"
+                                     loading="lazy" decoding="async">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="featured-projects-info" data-fp-info>
+                        <div>
+                            <h3 class="featured-projects-name">Loft Nine</h3>
+                            <p class="featured-projects-meta"><span>Mumbai</span><span>Interior Design</span></p>
+                        </div>
+                        <span class="featured-projects-link" aria-hidden="true">
+                            <span>View Project</span>
+                            <span class="featured-projects-arrow"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h12M10 4l5 5-5 5"/></svg><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h12M10 4l5 5-5 5"/></svg></span>
+                        </span>
+                    </div>
+                </a>
+            </article>
+
+            <article class="featured-projects-item col-12 col-md-6 col-lg-7 featured-projects-item--drop" data-fp-item data-fp-speed="36">
+                <a class="featured-projects-card" href="project.html" aria-label="View project: Aranya Residence, Coimbatore">
+                    <div class="featured-projects-media featured-projects-media--wide" data-fp-media>
+                        <div class="featured-projects-parallax" data-fp-parallax>
+                            <div class="featured-projects-zoom">
+                                <img class="featured-projects-image" data-fp-image
+                                     src="../img/work-6.png"
+                                     sizes="(min-width: 992px) 55vw, (min-width: 768px) 50vw, 100vw"
+                                     alt="Aranya Residence, a residential project in Coimbatore"
+                                     loading="lazy" decoding="async">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="featured-projects-info" data-fp-info>
+                        <div>
+                            <h3 class="featured-projects-name">Aranya Residence</h3>
+                            <p class="featured-projects-meta"><span>Coimbatore</span><span>Residential</span></p>
+                        </div>
+                        <span class="featured-projects-link" aria-hidden="true">
+                            <span>View Project</span>
+                            <span class="featured-projects-arrow"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h12M10 4l5 5-5 5"/></svg><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h12M10 4l5 5-5 5"/></svg></span>
+                        </span>
+                    </div>
+                </a>
+            </article>
+        </div>
+    </div>
+
+    <!-- Cursor-follow label (desktop with a mouse only; created visible by JS) -->
+    <div class="featured-projects-cursor" data-fp-cursor aria-hidden="true">View</div>
+</section>
+
+<!-- ===================== SECTION 05: OUR SERVICES ===================== -->
+<section class="services-section" id="services" data-services aria-labelledby="services-heading">
+    <div class="container">
+
+        <!-- Header -->
+        <div class="row align-items-end gy-4 services-header">
+            <div class="col-lg-7">
+                <p class="services-label" data-sv-fade>04 &mdash; WHAT WE DO</p>
+                <h2 class="services-heading" id="services-heading" data-sv-title>
+                    <span class="services-line"><span data-sv-line><em>Thoughtful</em> Design.</span></span>
+                    <span class="services-line"><span data-sv-line><em>Exceptional</em> Spaces.</span></span>
+                </h2>
+            </div>
+            <div class="col-lg-4 offset-lg-1">
+                <p class="services-intro" data-sv-fade>
+                    From the first sketch to the final fitting, we offer a complete range of
+                    architecture and interior services under one roof, so every decision is made by
+                    the same team that will see it built.
+                </p>
+            </div>
+        </div>
+
+        <!-- Service cards -->
+        <div class="row gx-lg-4 gx-xl-5 gy-5 services-grid">
+            <article class="services-item col-12 col-md-6 col-lg-4" data-sv-item>
+                <a class="services-card" aria-label="Explore service: Architecture Design">
+                    <div class="services-media" data-sv-media>
+                        <div class="services-parallax" data-sv-parallax>
+                            <div class="services-zoom">
+                                <img class="services-image services-image--primary" data-sv-image
+                                     src="https://images.unsplash.com/photo-1487958449943-2429e8be8625?auto=format&fit=crop&w=900&q=75" srcset="https://images.unsplash.com/photo-1487958449943-2429e8be8625?auto=format&fit=crop&w=600&q=75 600w, https://images.unsplash.com/photo-1487958449943-2429e8be8625?auto=format&fit=crop&w=900&q=75 900w, https://images.unsplash.com/photo-1487958449943-2429e8be8625?auto=format&fit=crop&w=1200&q=75 1200w"
+                                     sizes="(min-width: 992px) 33vw, (min-width: 768px) 50vw, 100vw"
+                                     alt="Modern building facade" loading="lazy" decoding="async">
+                                <img class="services-image services-image--alt"
+                                     src="https://images.unsplash.com/photo-1523217582562-09d0def993a6?auto=format&fit=crop&w=900&q=75" srcset="https://images.unsplash.com/photo-1523217582562-09d0def993a6?auto=format&fit=crop&w=600&q=75 600w, https://images.unsplash.com/photo-1523217582562-09d0def993a6?auto=format&fit=crop&w=900&q=75 900w, https://images.unsplash.com/photo-1523217582562-09d0def993a6?auto=format&fit=crop&w=1200&q=75 1200w"
+                                     sizes="(min-width: 992px) 33vw, (min-width: 768px) 50vw, 100vw"
+                                     alt="" aria-hidden="true" loading="lazy" decoding="async">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="services-body">
+                        <h3 class="services-title" data-sv-part>Architecture Design</h3>
+                        <p class="services-text" data-sv-part>Complete architectural design for homes and commercial buildings, from concept and approvals to construction drawings.</p>
+                        
+                    </div>
+                </a>
+            </article>
+
+            <article class="services-item col-12 col-md-6 col-lg-4 services-item--drop" data-sv-item>
+                <a class="services-card" aria-label="Explore service: Interior Design">
+                    <div class="services-media" data-sv-media>
+                        <div class="services-parallax" data-sv-parallax>
+                            <div class="services-zoom">
+                                <img class="services-image services-image--primary" data-sv-image
+                                     src="https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=900&q=75" srcset="https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=600&q=75 600w, https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=900&q=75 900w, https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=1200&q=75 1200w"
+                                     sizes="(min-width: 992px) 33vw, (min-width: 768px) 50vw, 100vw"
+                                     alt="Bright contemporary living room" loading="lazy" decoding="async">
+                                <img class="services-image services-image--alt"
+                                     src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=900&q=75" srcset="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=600&q=75 600w, https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=900&q=75 900w, https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1200&q=75 1200w"
+                                     sizes="(min-width: 992px) 33vw, (min-width: 768px) 50vw, 100vw"
+                                     alt="" aria-hidden="true" loading="lazy" decoding="async">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="services-body">
+                        <h3 class="services-title" data-sv-part>Interior Design</h3>
+                        <p class="services-text" data-sv-part>Layouts, materials, lighting and furniture resolved together, so interiors feel calm, personal and complete.</p>
+                        
+                    </div>
+                </a>
+            </article>
+
+            <article class="services-item col-12 col-md-6 col-lg-4" data-sv-item>
+                <a class="services-card" aria-label="Explore service: Landscape Design">
+                    <div class="services-media" data-sv-media>
+                        <div class="services-parallax" data-sv-parallax>
+                            <div class="services-zoom">
+                                <img class="services-image services-image--primary" data-sv-image
+                                     src="https://images.unsplash.com/photo-1416879595882-3373a0480b5b?auto=format&fit=crop&w=900&q=75" srcset="https://images.unsplash.com/photo-1416879595882-3373a0480b5b?auto=format&fit=crop&w=600&q=75 600w, https://images.unsplash.com/photo-1416879595882-3373a0480b5b?auto=format&fit=crop&w=900&q=75 900w, https://images.unsplash.com/photo-1416879595882-3373a0480b5b?auto=format&fit=crop&w=1200&q=75 1200w"
+                                     sizes="(min-width: 992px) 33vw, (min-width: 768px) 50vw, 100vw"
+                                     alt="Planted garden beside a modern home" loading="lazy" decoding="async">
+                                <img class="services-image services-image--alt"
+                                     src="https://images.unsplash.com/photo-1564013799919-ab600027ffc6?auto=format&fit=crop&w=900&q=75" srcset="https://images.unsplash.com/photo-1564013799919-ab600027ffc6?auto=format&fit=crop&w=600&q=75 600w, https://images.unsplash.com/photo-1564013799919-ab600027ffc6?auto=format&fit=crop&w=900&q=75 900w, https://images.unsplash.com/photo-1564013799919-ab600027ffc6?auto=format&fit=crop&w=1200&q=75 1200w"
+                                     sizes="(min-width: 992px) 33vw, (min-width: 768px) 50vw, 100vw"
+                                     alt="" aria-hidden="true" loading="lazy" decoding="async">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="services-body">
+                        <h3 class="services-title" data-sv-part>Landscape Design</h3>
+                        <p class="services-text" data-sv-part>Gardens, courtyards and terraces planned as extensions of the building, with planting suited to the climate.</p>
+                       
+                    </div>
+                </a>
+            </article>
+
+            <article class="services-item col-12 col-md-6 col-lg-4" data-sv-item>
+                <a class="services-card" aria-label="Explore service: Renovation">
+                    <div class="services-media" data-sv-media>
+                        <div class="services-parallax" data-sv-parallax>
+                            <div class="services-zoom">
+                                <img class="services-image services-image--primary" data-sv-image
+                                     src="https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=900&q=75" srcset="https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=600&q=75 600w, https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=900&q=75 900w, https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=1200&q=75 1200w"
+                                     sizes="(min-width: 992px) 33vw, (min-width: 768px) 50vw, 100vw"
+                                     alt="Architectural plans for a renovation" loading="lazy" decoding="async">
+                                <img class="services-image services-image--alt"
+                                     src="https://images.unsplash.com/photo-1580587771525-78b9dba3b914?auto=format&fit=crop&w=900&q=75" srcset="https://images.unsplash.com/photo-1580587771525-78b9dba3b914?auto=format&fit=crop&w=600&q=75 600w, https://images.unsplash.com/photo-1580587771525-78b9dba3b914?auto=format&fit=crop&w=900&q=75 900w, https://images.unsplash.com/photo-1580587771525-78b9dba3b914?auto=format&fit=crop&w=1200&q=75 1200w"
+                                     sizes="(min-width: 992px) 33vw, (min-width: 768px) 50vw, 100vw"
+                                     alt="" aria-hidden="true" loading="lazy" decoding="async">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="services-body">
+                        <h3 class="services-title" data-sv-part>Renovation</h3>
+                        <p class="services-text" data-sv-part>Careful upgrades and extensions that keep what is good in a building and fix what is not.</p>
+                      
+                    </div>
+                </a>
+            </article>
+
+            <article class="services-item col-12 col-md-6 col-lg-4 services-item--drop" data-sv-item>
+                <a class="services-card" aria-label="Explore service: 3D Visualization">
+                    <div class="services-media" data-sv-media>
+                        <div class="services-parallax" data-sv-parallax>
+                            <div class="services-zoom">
+                                <img class="services-image services-image--primary" data-sv-image
+                                     src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=900&q=75" srcset="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=600&q=75 600w, https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=900&q=75 900w, https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1200&q=75 1200w"
+                                     sizes="(min-width: 992px) 33vw, (min-width: 768px) 50vw, 100vw"
+                                     alt="Rendered contemporary interior" loading="lazy" decoding="async">
+                                <img class="services-image services-image--alt"
+                                     src="https://images.unsplash.com/photo-1493809842364-78817add7ffb?auto=format&fit=crop&w=900&q=75" srcset="https://images.unsplash.com/photo-1493809842364-78817add7ffb?auto=format&fit=crop&w=600&q=75 600w, https://images.unsplash.com/photo-1493809842364-78817add7ffb?auto=format&fit=crop&w=900&q=75 900w, https://images.unsplash.com/photo-1493809842364-78817add7ffb?auto=format&fit=crop&w=1200&q=75 1200w"
+                                     sizes="(min-width: 992px) 33vw, (min-width: 768px) 50vw, 100vw"
+                                     alt="" aria-hidden="true" loading="lazy" decoding="async">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="services-body">
+                        <h3 class="services-title" data-sv-part>3D Visualization</h3>
+                        <p class="services-text" data-sv-part>Photoreal renders and walkthroughs that let you see and refine the design before construction starts.</p>
+                      
+                    </div>
+                </a>
+            </article>
+
+            <article class="services-item col-12 col-md-6 col-lg-4" data-sv-item>
+                <a class="services-card" aria-label="Explore service: Design Consultancy">
+                    <div class="services-media" data-sv-media>
+                        <div class="services-parallax" data-sv-parallax>
+                            <div class="services-zoom">
+                                <img class="services-image services-image--primary" data-sv-image
+                                     src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=900&q=75" srcset="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=600&q=75 600w, https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=900&q=75 900w, https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=1200&q=75 1200w"
+                                     sizes="(min-width: 992px) 33vw, (min-width: 768px) 50vw, 100vw"
+                                     alt="Design team reviewing a project" loading="lazy" decoding="async">
+                                <img class="services-image services-image--alt"
+                                     src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=900&q=75" srcset="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=600&q=75 600w, https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=900&q=75 900w, https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1200&q=75 1200w"
+                                     sizes="(min-width: 992px) 33vw, (min-width: 768px) 50vw, 100vw"
+                                     alt="" aria-hidden="true" loading="lazy" decoding="async">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="services-body">
+                        <h3 class="services-title" data-sv-part>Design Consultancy</h3>
+                        <p class="services-text" data-sv-part>Focused advice on feasibility, budgets, materials and design direction, for projects at any stage.</p>
+                        
+                    </div>
+                </a>
+            </article>
+        </div>
+    </div>
+</section>
+
+<!-- ==========================================================================
+     Section 13: Journal & Insights
+     Needs: Bootstrap 5.3 CSS, hero root tokens (style.css), journal.css, journal.js
+     ========================================================================== -->
+<section class="journal-section" id="journal" data-journal aria-labelledby="journal-heading">
+    <div class="container">
+
+        <!-- Header -->
+        <div class="journal-header">
+            <div class="row align-items-end g-4 g-lg-5">
+                <div class="col-lg-7">
+                    <p class="journal-label" data-jr-fade>05 — JOURNAL &amp; INSIGHTS</p>
+                    <h2 class="journal-heading" id="journal-heading">
+                        <span class="journal-line"><span data-jr-line><em>Ideas</em>, Inspiration</span></span>
+                        <span class="journal-line"><span data-jr-line>&amp; <em>Perspectives</em>.</span></span>
+                    </h2>
+                </div>
+                <div class="col-lg-4 offset-lg-1">
+                    <p class="journal-intro" data-jr-fade>
+                        Notes from the studio on architecture, interiors, materials and the
+                        technology reshaping how we design, build and live.
+                    </p>
+                    <a class="journal-all" href="journals_list.html" data-jr-fade>
+                        <span>All articles</span>
+                        <span class="journal-arrow" aria-hidden="true">
+                            <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h12M10 4l5 5-5 5"/></svg>
+                            <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h12M10 4l5 5-5 5"/></svg>
+                        </span>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Editorial grid -->
+        <div class="row journal-grid">
+
+            <!-- 1 · Featured (wide) -->
+            <div class="col-12 col-lg-7" data-jr-item>
+                <a class="journal-card journal-card--featured" href="journal.html">
+                    <div class="journal-media journal-media--wide" data-jr-media>
+                        <div class="journal-parallax" data-jr-parallax>
+                            <div class="journal-zoom">
+                                <img class="journal-image" src="../img/journal-1.png"
+                                     alt="Dark timber and glass facade of a modern home at dusk"
+                                     width="1200" height="900" loading="lazy" decoding="async">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="journal-info">
+                        <p class="journal-meta" data-jr-part>
+                            <span class="journal-category">Architecture Trends</span>
+                            <time datetime="2026-11-24">24 Nov 2026</time>
+                        </p>
+                        <h3 class="journal-title" data-jr-part><span>Quiet Façades: Why Restraint Is Shaping the Next Decade of Homes</span></h3>
+                        <p class="journal-excerpt" data-jr-part>Calm proportions, honest materials and deep openings are replacing ornament as the mark of a considered house.</p>
+                        <span class="journal-link" data-jr-part>
+                            <span>Read Article<span class="visually-hidden">: Quiet Façades</span></span>
+                            <span class="journal-arrow" aria-hidden="true">
+                                <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h12M10 4l5 5-5 5"/></svg>
+                                <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h12M10 4l5 5-5 5"/></svg>
+                            </span>
+                        </span>
+                    </div>
+                </a>
+            </div>
+
+            <!-- 2 · Tall, dropped -->
+            <div class="col-12 col-lg-5 journal-item--drop" data-jr-item>
+                <a class="journal-card" href="journal.html">
+                    <div class="journal-media journal-media--tall" data-jr-media>
+                        <div class="journal-parallax" data-jr-parallax>
+                            <div class="journal-zoom">
+                                <img class="journal-image" src="../img/journal-2.png"
+                                     alt="Living room lit by a brass arc lamp and warm daylight"
+                                     width="900" height="1125" loading="lazy" decoding="async">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="journal-info">
+                        <p class="journal-meta" data-jr-part>
+                            <span class="journal-category">Interior Design Ideas</span>
+                            <time datetime="2026-11-17">17 Nov 2026</time>
+                        </p>
+                        <h3 class="journal-title" data-jr-part><span>Layering Light: Five Ways to Make a Room Feel Calm</span></h3>
+                        <span class="journal-link" data-jr-part>
+                            <span>Read Article<span class="visually-hidden">: Layering Light</span></span>
+                            <span class="journal-arrow" aria-hidden="true">
+                                <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h12M10 4l5 5-5 5"/></svg>
+                                <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h12M10 4l5 5-5 5"/></svg>
+                            </span>
+                        </span>
+                    </div>
+                </a>
+            </div>
+
+            <!-- 3 · Square -->
+            <div class="col-12 col-md-6 col-lg-4" data-jr-item>
+                <a class="journal-card" href="journal.html">
+                    <div class="journal-media journal-media--square" data-jr-media>
+                        <div class="journal-parallax" data-jr-parallax>
+                            <div class="journal-zoom">
+                                <img class="journal-image" src="../img/journal-3.png"
+                                     alt="Close view of timber, lime plaster and stone surfaces"
+                                     width="900" height="900" loading="lazy" decoding="async">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="journal-info">
+                        <p class="journal-meta" data-jr-part>
+                            <span class="journal-category">Materials &amp; Technology</span>
+                            <time datetime="2026-11-09">09 Nov 2026</time>
+                        </p>
+                        <h3 class="journal-title" data-jr-part><span>Lime, Timber and Stone: Materials That Age Well</span></h3>
+                        <span class="journal-link" data-jr-part>
+                            <span>Read Article<span class="visually-hidden">: Materials That Age Well</span></span>
+                            <span class="journal-arrow" aria-hidden="true">
+                                <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h12M10 4l5 5-5 5"/></svg>
+                                <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h12M10 4l5 5-5 5"/></svg>
+                            </span>
+                        </span>
+                    </div>
+                </a>
+            </div>
+
+            <!-- 4 · Tall, dropped -->
+            <div class="col-12 col-md-6 col-lg-4 journal-item--drop" data-jr-item>
+                <a class="journal-card" href="journal.html">
+                    <div class="journal-media journal-media--tall" data-jr-media>
+                        <div class="journal-parallax" data-jr-parallax>
+                            <div class="journal-zoom">
+                                <img class="journal-image" src="../img/journal-4.png"
+                                     alt="Aranya Residence living room with grey sofa and timber table"
+                                     width="900" height="1125" loading="lazy" decoding="async">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="journal-info">
+                        <p class="journal-meta" data-jr-part>
+                            <span class="journal-category">Studio Updates</span>
+                            <time datetime="2026-10-28">28 Oct 2026</time>
+                        </p>
+                        <h3 class="journal-title" data-jr-part><span>Aranya Residence Completes in Coimbatore</span></h3>
+                        <span class="journal-link" data-jr-part>
+                            <span>Read Article<span class="visually-hidden">: Aranya Residence Completes</span></span>
+                            <span class="journal-arrow" aria-hidden="true">
+                                <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h12M10 4l5 5-5 5"/></svg>
+                                <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h12M10 4l5 5-5 5"/></svg>
+                            </span>
+                        </span>
+                    </div>
+                </a>
+            </div>
+
+            <!-- 5 · Landscape -->
+            <div class="col-12 col-lg-4" data-jr-item>
+                <a class="journal-card" href="journal.html">
+                    <div class="journal-media journal-media--landscape journal-media--span" data-jr-media>
+                        <div class="journal-parallax" data-jr-parallax>
+                            <div class="journal-zoom">
+                                <img class="journal-image" src="../img/journal-5.png"
+                                     alt="White residence with deep eaves and planting under a blue sky"
+                                     width="1200" height="800" loading="lazy" decoding="async">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="journal-info">
+                        <p class="journal-meta" data-jr-part>
+                            <span class="journal-category">Architecture Trends</span>
+                            <time datetime="2026-10-14">14 Oct 2026</time>
+                        </p>
+                        <h3 class="journal-title" data-jr-part><span>Designing for the Monsoon: Roofs, Thresholds and Courtyards</span></h3>
+                        <span class="journal-link" data-jr-part>
+                            <span>Read Article<span class="visually-hidden">: Designing for the Monsoon</span></span>
+                            <span class="journal-arrow" aria-hidden="true">
+                                <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h12M10 4l5 5-5 5"/></svg>
+                                <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h12M10 4l5 5-5 5"/></svg>
+                            </span>
+                        </span>
+                    </div>
+                </a>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- ==========================================================================
+     Section 14: Contact / Start a Project
+     Needs: Bootstrap 5.3 CSS, hero root tokens (style.css), contact.css, contact.js
+     Set data-endpoint on the form to your form-handling URL (see contact.js).
+     ========================================================================== -->
+<section class="contact-section" id="contact" data-contact aria-labelledby="contact-heading">
+    <div class="container">
+        <div class="row g-5 align-items-start">
+
+            <!-- Left: intro + direct links -->
+            <div class="col-lg-5">
+                <p class="contact-label" data-ct-fade>06 — LET'S CREATE SOMETHING</p>
+                <h2 class="contact-heading" id="contact-heading">
+                    <span class="contact-line"><span data-ct-line>Let's Bring Your</span></span>
+                    <span class="contact-line"><span data-ct-line><em>Vision</em> to <em>Life</em>.</span></span>
+                </h2>
+                <p class="contact-intro" data-ct-fade>
+                    Whether it is a new home, a workplace or a space you want to rethink, we would
+                    love to hear about it. Share a few details and we will get in touch to talk
+                    through ideas, timelines and the best way to begin.
+                </p>
+
+                <ul class="contact-links" data-ct-fade>
+                    <li>
+                        <a class="contact-link" href="https://wa.me/910000000000" target="_blank" rel="noopener">
+                            <span class="contact-link-icon" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 11.5a8.5 8.5 0 0 1-12.6 7.4L3.5 20.5l1.6-4.5a8.5 8.5 0 1 1 15.4-4.5z"/><path d="M9.2 8.4c.3 2.5 2.4 4.6 4.9 4.9l1-1.2-1.6-.9-.8.6a3.6 3.6 0 0 1-1.5-1.5l.6-.8-.9-1.6z"/></svg>
+                            </span>
+                            <span class="contact-link-text">
+                                <span class="contact-link-title">WhatsApp</span>
+                                <span class="contact-link-sub">Chat with the studio</span>
+                            </span>
+                            <span class="contact-arrow" aria-hidden="true">
+                                <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h12M10 4l5 5-5 5"/></svg>
+                                <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h12M10 4l5 5-5 5"/></svg>
+                            </span>
+                        </a>
+                    </li>
+                    <li>
+                        <a class="contact-link" href="mailto:hello@haldenstudio.in">
+                            <span class="contact-link-icon" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="1.5"/><path d="m3.5 6.5 8.5 6.5 8.5-6.5"/></svg>
+                            </span>
+                            <span class="contact-link-text">
+                                <span class="contact-link-title">Email</span>
+                                <span class="contact-link-sub">hello@haldenstudio.in</span>
+                            </span>
+                            <span class="contact-arrow" aria-hidden="true">
+                                <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h12M10 4l5 5-5 5"/></svg>
+                                <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h12M10 4l5 5-5 5"/></svg>
+                            </span>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Right: enquiry form -->
+            <div class="col-lg-7">
+                <div class="contact-panel-wrap">
+                    <span class="contact-panel-frame" data-ct-frame aria-hidden="true"></span>
+                    <div class="contact-panel" data-ct-panel>
+
+                        <form class="contact-form" data-ct-form data-endpoint="" novalidate aria-label="Project enquiry">
+                            <div class="row g-4">
+
+                                <div class="col-md-6" data-ct-field>
+                                    <div class="contact-field">
+                                        <label class="contact-field-label" for="contact-name">Name <span aria-hidden="true">*</span></label>
+                                        <input class="contact-input" type="text" id="contact-name" name="name" autocomplete="name"
+                                               placeholder="Your full name" required aria-describedby="contact-name-error">
+                                    </div>
+                                    <p class="contact-error" id="contact-name-error" aria-live="polite"></p>
+                                </div>
+
+                                <div class="col-md-6" data-ct-field>
+                                    <div class="contact-field">
+                                        <label class="contact-field-label" for="contact-email">Email <span aria-hidden="true">*</span></label>
+                                        <input class="contact-input" type="email" id="contact-email" name="email" autocomplete="email"
+                                               placeholder="you@example.com" required aria-describedby="contact-email-error">
+                                    </div>
+                                    <p class="contact-error" id="contact-email-error" aria-live="polite"></p>
+                                </div>
+
+                                <div class="col-md-6" data-ct-field>
+                                    <div class="contact-field">
+                                        <label class="contact-field-label" for="contact-phone">Phone <span aria-hidden="true">*</span></label>
+                                        <input class="contact-input" type="tel" id="contact-phone" name="phone" autocomplete="tel"
+                                               inputmode="tel" placeholder="+91 00000 00000" required aria-describedby="contact-phone-error">
+                                    </div>
+                                    <p class="contact-error" id="contact-phone-error" aria-live="polite"></p>
+                                </div>
+
+                                <div class="col-md-6" data-ct-field>
+                                    <div class="contact-field">
+                                        <label class="contact-field-label" for="contact-type">Project Type <span aria-hidden="true">*</span></label>
+                                        <select class="contact-input contact-select" id="contact-type" name="project_type" required
+                                                aria-describedby="contact-type-error" data-lenis-prevent>
+                                            <option value="" selected disabled>Select a project type</option>
+                                            <option>Residential Architecture</option>
+                                            <option>Interior Design</option>
+                                            <option>Commercial / Workplace</option>
+                                            <option>Hospitality</option>
+                                            <option>Landscape Design</option>
+                                            <option>Renovation</option>
+                                            <option>3D Visualization</option>
+                                            <option>Design Consultancy</option>
+                                            <option>Other</option>
+                                        </select>
+                                    </div>
+                                    <p class="contact-error" id="contact-type-error" aria-live="polite"></p>
+                                </div>
+
+                                <div class="col-md-6" data-ct-field>
+                                    <div class="contact-field">
+                                        <label class="contact-field-label" for="contact-budget">Budget <span class="contact-optional">(optional)</span></label>
+                                        <select class="contact-input contact-select" id="contact-budget" name="budget" data-lenis-prevent>
+                                            <option value="" selected>Select a range</option>
+                                            <option>Under ₹25 lakh</option>
+                                            <option>₹25 – 50 lakh</option>
+                                            <option>₹50 lakh – 1 crore</option>
+                                            <option>₹1 – 3 crore</option>
+                                            <option>₹3 crore and above</option>
+                                            <option>Not sure yet</option>
+                                        </select>
+                                    </div>
+                                </div>
+
+                                <div class="col-md-6" data-ct-field>
+                                    <div class="contact-field">
+                                        <label class="contact-field-label" for="contact-location">Project Location <span class="contact-optional">(optional)</span></label>
+                                        <input class="contact-input" type="text" id="contact-location" name="location" autocomplete="address-level2"
+                                               placeholder="City or area">
+                                    </div>
+                                </div>
+
+                                <div class="col-12" data-ct-field>
+                                    <div class="contact-field">
+                                        <label class="contact-field-label" for="contact-message">Tell us about your project <span aria-hidden="true">*</span></label>
+                                        <textarea class="contact-input contact-textarea" id="contact-message" name="message" rows="4"
+                                                  placeholder="Size, style, timeline, anything that helps us understand your vision" required
+                                                  aria-describedby="contact-message-error" data-lenis-prevent></textarea>
+                                    </div>
+                                    <p class="contact-error" id="contact-message-error" aria-live="polite"></p>
+                                </div>
+
+                                <!-- Spam trap: real visitors never see or fill this -->
+                                <div class="contact-hp" aria-hidden="true">
+                                    <label>Leave this empty<input type="text" name="company" tabindex="-1" autocomplete="off"></label>
+                                </div>
+
+                                <div class="col-12" data-ct-field>
+                                    <div class="contact-actions">
+                                        <button class="contact-submit" type="submit" data-ct-submit>
+                                            <span class="contact-submit-label">Submit Enquiry</span>
+                                            <span class="contact-arrow contact-arrow--light" aria-hidden="true">
+                                                <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h12M10 4l5 5-5 5"/></svg>
+                                                <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h12M10 4l5 5-5 5"/></svg>
+                                            </span>
+                                        </button>
+                                        <p class="contact-note">Fields marked * are required. Your details are used only to respond to your enquiry.</p>
+                                    </div>
+                                    <p class="contact-status contact-status--error" data-ct-error role="alert" hidden>
+                                        Something went wrong while sending. Please try again, or reach us on WhatsApp or email.
+                                    </p>
+                                </div>
+
+                            </div>
+                        </form>
+
+                        <!-- Success state -->
+                        <div class="contact-success" data-ct-success role="status" tabindex="-1" hidden>
+                            <span class="contact-success-icon" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>
+                            </span>
+                            <h3 class="contact-success-title">Thank <em>you</em>.</h3>
+                            <p class="contact-success-text">Your enquiry has been sent. We will review the details and get back to you shortly.</p>
+                            <button class="contact-reset" type="button" data-ct-reset>Send another enquiry</button>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- ==========================================================================
+     Section 15: Footer
+     Needs: Bootstrap 5.3 CSS, hero root tokens (style.css), footer.css, footer.js
+     Edit the address, phone, email and social links below, or set them once
+     in the FOOTER_CONFIG block at the top of footer.js.
+     ========================================================================== -->
+<footer class="footer-section" id="footer" data-footer>
+    <div class="footer-rule" data-ft-rule aria-hidden="true"></div>
+
+    <div class="container">
+        <div class="row footer-grid">
+
+            <!-- Brand -->
+            <div class="col-12 col-lg-4" data-ft-fade>
+                <a class="footer-logo" href="index.html#home" data-ft-anchor aria-label="Halden Studio, back to top">
+                    <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M6 35V19C6 11 12 5 20 5s14 6 14 14v16"/>
+                        <path d="M12 35V20c0-4.4 3.6-8 8-8s8 3.6 8 8v15"/>
+                        <path d="M3 35h34"/>
+                    </svg>
+                    <span>
+                        <span class="footer-logo-name">Halden</span>
+                        <span class="footer-logo-tag">Architecture &amp; Interiors</span>
+                    </span>
+                </a>
+                <p class="footer-about">
+                    Halden Studio is an architecture and interior design practice shaping homes,
+                    workplaces and hospitality spaces around light, material and the way people
+                    actually live in them.
+                </p>
+                <ul class="footer-social" aria-label="Social media">
+                    <li>
+                        <a class="footer-social-link" href="https://instagram.com/" target="_blank" rel="noopener" aria-label="Instagram" data-footer-social="instagram">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.2 6.8v.01"/></svg>
+                        </a>
+                    </li>
+                    <li>
+                        <a class="footer-social-link" href="https://linkedin.com/" target="_blank" rel="noopener" aria-label="LinkedIn" data-footer-social="linkedin">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="2.5"/><path d="M8 10.5V16M8 8v.01M12 16v-3.2a2.3 2.3 0 0 1 4.6 0V16M12 10.5V16"/></svg>
+                        </a>
+                    </li>
+                    <li>
+                        <a class="footer-social-link" href="https://facebook.com/" target="_blank" rel="noopener" aria-label="Facebook" data-footer-social="facebook">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 3.5h-2A3.5 3.5 0 0 0 9 7v2.5H7v3.2h2v7.8h3.4v-7.8h2.3l.5-3.2h-2.8V7.3c0-.5.4-.8.8-.8h2z"/></svg>
+                        </a>
+                    </li>
+                    <li>
+                        <a class="footer-social-link" href="https://youtube.com/" target="_blank" rel="noopener" aria-label="YouTube" data-footer-social="youtube">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9a3.5 3.5 0 0 1 3.5-3.5h11A3.5 3.5 0 0 1 21 9v6a3.5 3.5 0 0 1-3.5 3.5h-11A3.5 3.5 0 0 1 3 15z"/><path d="m10 9.5 5 2.5-5 2.5z"/></svg>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Navigation -->
+            <nav class="col-6 col-md-4 col-lg-2" aria-label="Footer" data-ft-fade>
+                <h2 class="footer-title">Explore</h2>
+                <ul class="footer-list">
+                    <li><a class="footer-link" href="index.html#home" data-ft-anchor><span>Home</span></a></li>
+                    <li><a class="footer-link" href="index.html#about" data-ft-anchor><span>About</span></a></li>
+                    <li><a class="footer-link" href="index.html#services" data-ft-anchor><span>Services</span></a></li>
+                    <li><a class="footer-link" href="index.html#projects" data-ft-anchor><span>Projects</span></a></li>
+                    <li><a class="footer-link" href="index.html#journal" data-ft-anchor><span>Journal</span></a></li>
+                    <li><a class="footer-link" href="index.html#contact" data-ft-anchor><span>Contact</span></a></li>
+                </ul>
+            </nav>
+
+            <!-- Contact -->
+            <div class="col-6 col-md-4 col-lg-3" data-ft-fade>
+                <h2 class="footer-title">Studio</h2>
+                <address class="footer-address">
+                    <p class="footer-contact-item" data-footer-address>
+                        12 Studio Lane, Race Course<br>Coimbatore, Tamil Nadu 641018
+                    </p>
+                    <p class="footer-contact-item">
+                        <a class="footer-contact-link" href="tel:+910000000000" data-footer-phone>+91 00000 00000</a>
+                    </p>
+                    <p class="footer-contact-item">
+                        <a class="footer-contact-link" href="mailto:hello@haldenstudio.in" data-footer-email>hello@haldenstudio.in</a>
+                    </p>
+                </address>
+            </div>
+
+            <!-- Newsletter -->
+            <div class="col-12 col-md-4 col-lg-3" data-ft-fade>
+                <h2 class="footer-title">Journal Updates</h2>
+                <p class="footer-newsletter-text">Occasional notes on design, materials and studio news. No noise.</p>
+                <form class="footer-newsletter" data-ft-newsletter data-endpoint="" novalidate>
+                    <div class="footer-newsletter-field">
+                        <label class="visually-hidden" for="footer-email">Email address</label>
+                        <input class="footer-input" type="email" id="footer-email" name="email"
+                               placeholder="Your email address" autocomplete="email" required
+                               aria-describedby="footer-newsletter-msg">
+                        <button class="footer-subscribe" type="submit">
+                            <span class="footer-subscribe-label">Subscribe</span>
+                            <span class="footer-arrow" aria-hidden="true">
+                                <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h12M10 4l5 5-5 5"/></svg>
+                                <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h12M10 4l5 5-5 5"/></svg>
+                            </span>
+                        </button>
+                    </div>
+                    <!-- Spam trap -->
+                    <div class="footer-hp" aria-hidden="true"><label>Leave empty<input type="text" name="company" tabindex="-1" autocomplete="off"></label></div>
+                    <p class="footer-newsletter-msg" id="footer-newsletter-msg" role="status" aria-live="polite"></p>
+                </form>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Oversized wordmark -->
+    <div class="footer-mark-wrap" aria-hidden="true">
+        <p class="footer-mark" data-ft-mark>Halden</p>
+    </div>
+
+    <!-- Bottom bar -->
+    <div class="container">
+        <div class="footer-bottom" data-ft-fade>
+            <p class="footer-copy">&copy; <span data-footer-year>2026</span> Halden Studio. All rights reserved.</p>
+        </div>
+    </div>
+</footer>
+
+<!-- Back to top (outside the footer so its fixed position is never affected by footer animation) -->
+<button class="footer-top" type="button" aria-label="Back to top" data-footer-top>
+    <svg class="footer-top-ring" viewBox="0 0 56 56" aria-hidden="true">
+        <circle class="footer-top-track" cx="28" cy="28" r="26"/>
+        <circle class="footer-top-progress" cx="28" cy="28" r="26"/>
+    </svg>
+    <span class="footer-top-arrow" aria-hidden="true">
+        <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 15V3M4 8l5-5 5 5"/></svg>
+        <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 15V3M4 8l5-5 5 5"/></svg>
+    </span>
+</button>
+
+<script defer src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script defer src="../js/script.js"></script>
+</body>
+</html>

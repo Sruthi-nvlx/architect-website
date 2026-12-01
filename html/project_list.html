@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>Our Projects | Halden Studio</title>
+    <meta name="description" content="Architecture and interior design projects by Halden Studio: homes, workplaces and hospitality spaces across India.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+         <link href="../css/style.css" rel="stylesheet">
+    <link href="../css/project_list.css" rel="stylesheet">
+    <script>document.documentElement.classList.add("js");</script>
+</head>
+<body>
+
+<!-- Paste your existing .studio-nav + offcanvas menu markup here (shared with the homepage) -->
+
+<main id="main">
+
+    <!-- Hero -->
+    <header class="projects-page-hero" data-pp-hero>
+        <div class="projects-page-hero__media" aria-hidden="true">
+            <div class="projects-page-hero__parallax" data-pp-hero-parallax>
+                <img class="projects-page-hero__img" src="../img/work-1.png" alt="" fetchpriority="high" decoding="async">
+            </div>
+        </div>
+        <div class="projects-page-hero__shade" aria-hidden="true"></div>
+        <div class="projects-page-hero__glow" aria-hidden="true"></div>
+        <div class="projects-page-hero__lines" aria-hidden="true"></div>
+
+        <div class="container projects-page-hero__content">
+            <nav class="projects-page-crumbs" aria-label="Breadcrumb" data-pp-fade>
+                <ol>
+                    <li><a href="index.html#home">Home</a></li>
+                    <li aria-current="page">Projects</li>
+                </ol>
+            </nav>
+            <p class="projects-page-label" data-pp-fade>PORTFOLIO</p>
+            <h1 class="projects-page-title">
+                <span class="projects-page-line"><span data-pp-line>Our <em>Projects</em>.</span></span>
+            </h1>
+            <p class="projects-page-intro" data-pp-fade>
+                Homes, workplaces and hospitality spaces, each resolved down to the junction,
+                the threshold and the way light falls at four in the afternoon.
+            </p>
+        </div>
+
+        <a class="projects-page-cue" href="#projects-page-list" data-pp-cue>
+            <span>Browse projects</span>
+            <span class="projects-page-cue__track" aria-hidden="true"></span>
+        </a>
+    </header>
+
+    <!-- Listing -->
+    <section class="projects-page-section" id="projects-page-list" aria-label="All projects">
+        <div class="container">
+
+            <div class="projects-page-bar">
+                <div class="projects-page-filters" role="group" aria-label="Filter projects by category" data-pp-filters>
+                    <button type="button" class="projects-page-filter" data-filter="All" aria-pressed="true">All <span data-count></span></button>
+                    <button type="button" class="projects-page-filter" data-filter="Architecture" aria-pressed="false">Architecture <span data-count></span></button>
+                    <button type="button" class="projects-page-filter" data-filter="Interior Design" aria-pressed="false">Interior Design <span data-count></span></button>
+                    <button type="button" class="projects-page-filter" data-filter="Residential" aria-pressed="false">Residential <span data-count></span></button>
+                    <button type="button" class="projects-page-filter" data-filter="Commercial" aria-pressed="false">Commercial <span data-count></span></button>
+                </div>
+                <p class="projects-page-status" role="status" aria-live="polite" data-pp-status></p>
+            </div>
+
+            <!-- Cards are rendered by projects-page.js from the PROJECTS array.
+                 Replace that array with your database output (or render server-side with Blade). -->
+            <div class="row projects-page-grid" id="projects-page-grid" data-pp-grid></div>
+
+            <div class="projects-page-more" data-pp-more hidden>
+                <p class="projects-page-more__count" data-pp-more-count></p>
+                <button type="button" class="btn-studio projects-page-more__btn" data-pp-more-btn>Load more projects</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="projects-page-cta" aria-labelledby="projects-page-cta-title">
+        <div class="container">
+            <div class="row align-items-end gy-4">
+                <div class="col-lg-7" data-pp-reveal>
+                    <h2 class="projects-page-cta__title" id="projects-page-cta-title">Have a space in mind? Let&rsquo;s <em>talk it through</em>.</h2>
+                    <p class="projects-page-cta__text">Tell us about your architecture or interior design project. We reply within two working days with a first conversation, not a sales pitch.</p>
+                </div>
+                <div class="col-lg-5" data-pp-reveal>
+                    <div class="projects-page-cta__actions">
+                        <a class="btn-studio btn-studio--solid" href="index.html#contact">Start a project</a>
+                        <a class="btn-studio btn-studio--ghost" href="mailto:hello@haldenstudio.com">Email the studio</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+</main>
+
+<!-- Paste your existing footer markup here -->
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<!-- Skip the next two tags if GSAP + ScrollTrigger are already loaded in your layout. Lenis stays as your existing global (window.lenis). -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="../js/project_list.js"></script>
+</body>
+</html>
