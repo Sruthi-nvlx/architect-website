@@ -1,312 +1,378 @@
-/* ==========================================================================
-   Project Detail Page
-   Reuses the global GSAP, ScrollTrigger and Lenis. Vanilla JS only.
-   Load after: gsap, ScrollTrigger, and the script that creates window.lenis.
-   ========================================================================== */
+/* Project Detail: gallery + motion
+   Libraries: GSAP, ScrollTrigger, SplitType (text splitting), Lenis (optional smooth scroll). */
 (function () {
     "use strict";
 
-    var page = document.querySelector("[data-project-detail]");
-    if (!page) return;
-
-    var all = function (sel, ctx) {
-        return Array.prototype.slice.call((ctx || page).querySelectorAll(sel));
+    var html = document.documentElement;
+    var qs = function (s, c) {
+        return (c || document).querySelector(s);
     };
-    var one = function (sel, ctx) {
-        return (ctx || page).querySelector(sel);
+    var qsa = function (s, c) {
+        return [].slice.call((c || document).querySelectorAll(s));
     };
-
-    var hasGsap = !!(window.gsap && window.ScrollTrigger);
-    var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    var getLenis = function () {
-        return window.lenis || window.studioLenis || null;
+    var motionOn = function () {
+        return html.classList.contains("pd-js") && !!window.gsap;
     };
 
-    /* ---------------------------------------------------------------
-       Lenis: reuse the existing instance, wire it to ScrollTrigger once
-       --------------------------------------------------------------- */
-    if (hasGsap) {
-        gsap.registerPlugin(ScrollTrigger);
-        var lenis0 = getLenis();
-        if (lenis0 && !lenis0.__stWired) {
-            lenis0.on("scroll", ScrollTrigger.update);
-            lenis0.__stWired = true;
+    /* ------------------------------------------------------------------ */
+    /* Gallery                                                             */
+    /* ------------------------------------------------------------------ */
+    (function gallery() {
+        var root = qs("[data-pd-gallery]");
+        if (!root) return;
+
+        var slides = qsa("[data-pd-slide]", root);
+        var thumbs = qsa("[data-pd-thumb]", root);
+        var counter = qs("[data-pd-current]", root);
+        var stage = qs(".project-detail-stage", root);
+        var index = 0;
+
+        function go(i) {
+            index = (i + slides.length) % slides.length;
+            slides.forEach(function (s, n) {
+                s.classList.toggle("is-active", n === index);
+            });
+            thumbs.forEach(function (t, n) {
+                t.classList.toggle("is-active", n === index);
+                if (n === index) t.setAttribute("aria-current", "true");
+                else t.removeAttribute("aria-current");
+            });
+            if (counter) counter.textContent = index + 1;
+
+            var current = slides[index].querySelector("img");
+            if (current && motionOn()) {
+                /* the incoming image settles in while the slide cross-fades */
+                gsap.fromTo(
+                    current,
+                    { scale: 1.1 },
+                    {
+                        scale: 1,
+                        duration: 1.8,
+                        ease: "power3.out",
+                        overwrite: true,
+                    },
+                );
+            }
+            var next = slides[(index + 1) % slides.length].querySelector("img");
+            if (next) next.loading = "eager"; /* preload the next one */
         }
-    } else {
-        /* No GSAP: never leave content hidden */
-        all("[data-pd-line],[data-pd-reveal],[data-pd-item],[data-pd-hero-fade]").forEach(function (el) {
-            el.style.opacity = 1;
-        });
-        all("[data-pd-media],[data-pd-hero-frame]").forEach(function (el) {
-            el.style.clipPath = "none";
-        });
-    }
 
-    /* ---------------------------------------------------------------
-       Tabs (plans & drawings): arrow keys, Home and End supported
-       --------------------------------------------------------------- */
-    var tabs = all("[data-pd-tab]");
-    var panels = all("[data-pd-panel]");
-
-    function selectTab(index, focus) {
-        tabs.forEach(function (tab, i) {
-            var on = i === index;
-            tab.setAttribute("aria-selected", on ? "true" : "false");
-            tab.tabIndex = on ? 0 : -1;
-            tab.classList.toggle("is-active", on);
-            panels[i].hidden = !on;
+        qs("[data-pd-prev]", root).addEventListener("click", function () {
+            go(index - 1);
         });
-        if (focus) tabs[index].focus();
-
-        if (hasGsap && !reduce) {
-            gsap.fromTo(
-                all("figure", panels[index]),
-                { opacity: 0, y: 24 },
-                { opacity: 1, y: 0, duration: 0.8, ease: "power3.out", stagger: 0.1, clearProps: "transform,opacity" }
-            );
-        }
-        if (hasGsap) ScrollTrigger.refresh();
-    }
-
-    tabs.forEach(function (tab, i) {
-        tab.addEventListener("click", function () {
-            selectTab(i, false);
+        qs("[data-pd-next]", root).addEventListener("click", function () {
+            go(index + 1);
         });
-        tab.addEventListener("keydown", function (e) {
-            var next = null;
-            if (e.key === "ArrowRight") next = (i + 1) % tabs.length;
-            else if (e.key === "ArrowLeft") next = (i - 1 + tabs.length) % tabs.length;
-            else if (e.key === "Home") next = 0;
-            else if (e.key === "End") next = tabs.length - 1;
-            if (next !== null) {
+        thumbs.forEach(function (t, n) {
+            t.addEventListener("click", function () {
+                go(n);
+            });
+        });
+
+        stage.addEventListener("keydown", function (e) {
+            if (e.key === "ArrowLeft") {
                 e.preventDefault();
-                selectTab(next, true);
+                go(index - 1);
+            } else if (e.key === "ArrowRight") {
+                e.preventDefault();
+                go(index + 1);
             }
         });
-    });
 
-    /* ---------------------------------------------------------------
-       Image viewer (native <dialog>: focus trap, Esc to close)
-       --------------------------------------------------------------- */
-    var dialog = one("[data-pd-lightbox]");
-    var lbImage = one("[data-pd-lb-image]", dialog);
-    var lbCaption = one("[data-pd-lb-caption]", dialog);
-    var lbCount = one("[data-pd-lb-count]", dialog);
-    var lbPrev = one("[data-pd-lb-prev]", dialog);
-    var lbNext = one("[data-pd-lb-next]", dialog);
-    var current = { list: [], index: 0 };
+        /* Swipe on touch screens */
+        var startX = null;
+        stage.addEventListener("pointerdown", function (e) {
+            startX = e.clientX;
+        });
+        stage.addEventListener("pointerup", function (e) {
+            if (startX === null) return;
+            var dx = e.clientX - startX;
+            startX = null;
+            if (Math.abs(dx) > 50) go(index + (dx < 0 ? 1 : -1));
+        });
+    })();
 
-    function show() {
-        var btn = current.list[current.index];
-        var img = btn.querySelector("img");
-        var figcap = btn.closest("figure") && btn.closest("figure").querySelector("figcaption");
-        lbImage.src = btn.getAttribute("data-full") || img.currentSrc || img.src;
-        lbImage.alt = img.alt;
-        lbCaption.textContent = figcap ? figcap.textContent.trim() : "";
-        var n = current.list.length;
-        lbCount.textContent = n > 1 ? current.index + 1 + " / " + n : "";
-        lbPrev.hidden = lbNext.hidden = n < 2;
+    /* Film: click to play, show native controls, pause when scrolled away */
+    (function film() {
+        qsa("[data-pd-video]").forEach(function (box) {
+            var video = qs("video", box);
+            var play = qs("[data-pd-video-play]", box);
+            if (!video || !play) return;
+
+            play.addEventListener("click", function () {
+                box.classList.add("is-playing");
+                video.controls = true;
+                video.play();
+                video.focus();
+            });
+            video.addEventListener("ended", function () {
+                box.classList.remove("is-playing");
+                video.controls = false;
+                video.currentTime = 0;
+            });
+            if ("IntersectionObserver" in window) {
+                new IntersectionObserver(
+                    function (entries) {
+                        if (!entries[0].isIntersecting && !video.paused)
+                            video.pause();
+                    },
+                    { threshold: 0.25 },
+                ).observe(box);
+            }
+        });
+    })();
+
+    /* ------------------------------------------------------------------ */
+    /* Motion                                                              */
+    /* ------------------------------------------------------------------ */
+    if (!html.classList.contains("pd-js"))
+        return; /* reduced motion: static page */
+
+    if (!window.gsap || !window.ScrollTrigger) {
+        html.classList.remove(
+            "pd-js",
+        ); /* libraries blocked: show the page as is */
+        return;
     }
 
-    function step(dir) {
-        var n = current.list.length;
-        current.index = (current.index + dir + n) % n;
-        show();
+    gsap.registerPlugin(ScrollTrigger);
+
+    var canSplit = typeof window.SplitType === "function";
+    var HERO_SCALE = 1.12; /* resting scale of the hero image, leaves room for parallax */
+    var ctx = null;
+    var splits = [];
+    var introPlayed = false;
+    var failsafe = setTimeout(function () {
+        html.classList.remove("pd-js");
+    }, 5000);
+
+    /* Smooth scroll, only if the shared script hasn't already started Lenis */
+    if (window.Lenis && !window.lenis) {
+        var lenis = new Lenis({ lerp: 0.1 });
+        window.lenis = lenis;
+        lenis.on("scroll", ScrollTrigger.update);
+        gsap.ticker.add(function (t) {
+            lenis.raf(t * 1000);
+        });
+        gsap.ticker.lagSmoothing(0);
     }
 
-    function lockScroll(on) {
-        var lenis = getLenis();
-        if (lenis) {
-            if (on) lenis.stop();
-            else lenis.start();
-        } else {
-            document.documentElement.style.overflow = on ? "hidden" : "";
-        }
+    /* Split an element into masked lines (and optionally words/chars) */
+    function split(el, types) {
+        var s = new SplitType(el, {
+            types: types,
+            tagName: "span",
+            lineClass: "pd-line",
+            wordClass: "pd-word",
+            charClass: "pd-char",
+        });
+        s.lines.forEach(function (line) {
+            var mask = document.createElement("span");
+            mask.className = "pd-mask";
+            line.parentNode.insertBefore(mask, line);
+            mask.appendChild(line);
+        });
+        splits.push(s);
+        return s;
     }
 
-    if (dialog) {
-        all("[data-pd-open]").forEach(function (btn) {
-            btn.addEventListener("click", function () {
-                var group = btn.getAttribute("data-pd-open");
-                current.list = all('[data-pd-open="' + group + '"]');
-                current.index = current.list.indexOf(btn);
+    function build(playIntro) {
+        ctx = gsap.context(function () {
+            var hero = qs("[data-pd-hero]");
+            var heroImg = qs("[data-pd-hero-img]");
+            var heroContent = qs("[data-pd-hero-content]");
+            var title = qs("[data-pd-title]");
+            var crumbItems = qsa("[data-pd-crumb] li");
 
-                if (typeof dialog.showModal !== "function") {
-                    /* Very old browsers: open the full image instead */
-                    window.open(btn.getAttribute("data-full") || btn.querySelector("img").src, "_blank", "noopener");
+            /* 1. Hero: the one orchestrated moment.
+                  Image is unmasked left to right, then the title rises out of its line masks. */
+            var titleTargets = title;
+            if (title && canSplit)
+                titleTargets = split(title, "lines,words,chars").chars;
+
+            if (playIntro) {
+                var tl = gsap.timeline({ defaults: { ease: "power4.out" } });
+                tl.fromTo(
+                    heroImg,
+                    { clipPath: "inset(0 100% 0 0)", scale: 1.3 },
+                    {
+                        clipPath: "inset(0 0% 0 0)",
+                        scale: HERO_SCALE,
+                        duration: 1.8,
+                        ease: "expo.inOut",
+                    },
+                    0,
+                );
+                if (canSplit)
+                    tl.from(
+                        titleTargets,
+                        { yPercent: 115, duration: 1.2, stagger: 0.03 },
+                        0.7,
+                    );
+                else
+                    tl.from(title, { autoAlpha: 0, y: 40, duration: 1.2 }, 0.7);
+                tl.from(
+                    crumbItems,
+                    { autoAlpha: 0, y: 14, duration: 0.9, stagger: 0.08 },
+                    1.0,
+                );
+                introPlayed = true;
+            } else {
+                gsap.set(heroImg, { scale: HERO_SCALE });
+            }
+
+            /* 2. Hero parallax: image drifts slower than the page, text drifts up */
+            gsap.to(heroImg, {
+                yPercent: 5,
+                ease: "none",
+                scrollTrigger: {
+                    trigger: hero,
+                    start: "top top",
+                    end: "bottom top",
+                    scrub: true,
+                },
+            });
+            gsap.to(heroContent, {
+                y: -50,
+                ease: "none",
+                scrollTrigger: {
+                    trigger: hero,
+                    start: "top top",
+                    end: "bottom top",
+                    scrub: true,
+                },
+            });
+
+            /* 3. Text reveals: story title, lead paragraph and CTA heading rise line by line */
+            qsa("[data-pd-lines]").forEach(function (el) {
+                if (!canSplit) {
                     return;
                 }
-                show();
-                lockScroll(true);
-                dialog.showModal();
+                var s = split(el, "lines");
+                gsap.from(s.lines, {
+                    yPercent: 110,
+                    duration: 1.1,
+                    ease: "power4.out",
+                    stagger: 0.1,
+                    scrollTrigger: {
+                        trigger: el,
+                        start: "top 85%",
+                        once: true,
+                    },
+                });
             });
-        });
 
-        dialog.addEventListener("close", function () {
-            lockScroll(false);
-            lbImage.removeAttribute("src");
-        });
-        one("[data-pd-lb-close]", dialog).addEventListener("click", function () {
-            dialog.close();
-        });
-        lbPrev.addEventListener("click", function () {
-            step(-1);
-        });
-        lbNext.addEventListener("click", function () {
-            step(1);
-        });
-        /* Click on the dark area (not the image or buttons) closes */
-        dialog.addEventListener("click", function (e) {
-            if (e.target === dialog) dialog.close();
-        });
-        dialog.addEventListener("keydown", function (e) {
-            if (current.list.length < 2) return;
-            if (e.key === "ArrowLeft") step(-1);
-            else if (e.key === "ArrowRight") step(1);
+            /* 4. Image masking: the gallery opens like a window as it scrolls into view */
+            var stage = qs("[data-pd-mask]");
+            if (stage) {
+                gsap.fromTo(
+                    stage,
+                    { clipPath: "inset(14% 10% 14% 10%)" },
+                    {
+                        clipPath: "inset(0% 0% 0% 0%)",
+                        ease: "none",
+                        scrollTrigger: {
+                            trigger: stage,
+                            start: "top 92%",
+                            end: "top 35%",
+                            scrub: true,
+                        },
+                    },
+                );
+            }
+
+            /* 5. Pager cards: same mask, plus the picture drifts inside the card */
+            qsa("[data-pd-pager]").forEach(function (card) {
+                gsap.fromTo(
+                    card,
+                    { clipPath: "inset(12% 8% 12% 8%)" },
+                    {
+                        clipPath: "inset(0% 0% 0% 0%)",
+                        ease: "none",
+                        scrollTrigger: {
+                            trigger: card,
+                            start: "top 95%",
+                            end: "top 45%",
+                            scrub: true,
+                        },
+                    },
+                );
+                var media = qs("[data-pd-parallax]", card);
+                if (media) {
+                    gsap.fromTo(
+                        media,
+                        { yPercent: -6 },
+                        {
+                            yPercent: 6,
+                            ease: "none",
+                            scrollTrigger: {
+                                trigger: card,
+                                start: "top bottom",
+                                end: "bottom top",
+                                scrub: true,
+                            },
+                        },
+                    );
+                }
+            });
+
+            html.classList.add(
+                "pd-ready",
+            ); /* lifts the CSS hold; inline GSAP states take over */
+            clearTimeout(failsafe);
         });
     }
 
-    /* ---------------------------------------------------------------
-       Animations (motion allowed only)
-       --------------------------------------------------------------- */
-    if (!hasGsap) return;
-
-    var mm = gsap.matchMedia();
-
-    mm.add("(prefers-reduced-motion: no-preference)", function () {
-        /* ---------- Hero: cinematic open, then parallax on scroll ---------- */
-        var hero = one("[data-pd-hero]");
-        var frame = one("[data-pd-hero-frame]");
-        var heroImg = one("[data-pd-hero-img]");
-        var heroContent = one("[data-pd-hero-content]");
-        var heroLines = all("[data-pd-line]", hero);
-        var heroFades = all("[data-pd-hero-fade]", hero);
-
-        gsap.set(heroLines, { opacity: 1, xPercent: -35 });
-        gsap.set(heroFades, { opacity: 0, x: 24 });
-
-        var intro = gsap.timeline({ paused: true })
-            .fromTo(frame, { clipPath: "inset(0% 100% 0% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 1.6, ease: "expo.inOut" }, 0)
-            .fromTo(heroImg, { scale: 1.08 }, { scale: 1, duration: 2.2, ease: "power3.out" }, 0)
-            .to(heroLines, { xPercent: 0, duration: 1.1, ease: "power3.out", stagger: 0.15 }, 0.35)
-            .to(heroFades, { opacity: 1, x: 0, duration: 0.85, ease: "power3.out", stagger: 0.08 }, 0.8);
-
-        /* Wait for fonts so the title never reflows mid-animation */
-        (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(function () {
-            intro.play();
+    function teardown() {
+        if (ctx) ctx.revert();
+        splits.forEach(function (s) {
+            s.revert();
         });
+        splits = [];
+    }
 
-        gsap.to(heroImg, {
-            yPercent: 12,
-            ease: "none",
-            scrollTrigger: { trigger: hero, start: "top top", end: "bottom top", scrub: true },
-        });
-        gsap.to(heroContent, {
-            yPercent: -10,
-            opacity: 0,
-            ease: "none",
-            scrollTrigger: { trigger: hero, start: "top top", end: "70% top", scrub: true },
-        });
-
-        /* ---------- Headings: masked line rise ---------- */
-        all("[data-pd-lines]").forEach(function (heading) {
-            if (hero.contains(heading)) return;
-            var lines = all("[data-pd-line]", heading);
-            gsap.set(lines, { opacity: 1, yPercent: 110 });
-            gsap.to(lines, {
-                yPercent: 0,
-                duration: 1.2,
-                ease: "expo.out",
-                stagger: 0.12,
-                scrollTrigger: { trigger: heading, start: "top 88%", once: true },
-            });
-        });
-
-        /* ---------- Simple fade-up reveals ---------- */
-        all("[data-pd-reveal]").forEach(function (el) {
-            gsap.fromTo(
-                el,
-                { opacity: 0, y: 28 },
-                {
-                    opacity: 1,
-                    y: 0,
-                    duration: 1,
-                    ease: "power3.out",
-                    delay: parseFloat(el.getAttribute("data-pd-delay")) || 0,
-                    clearProps: "transform",
-                    scrollTrigger: { trigger: el, start: "top 90%", once: true },
-                }
-            );
-        });
-
-        /* ---------- Staggered groups ---------- */
-        all("[data-pd-group]").forEach(function (group) {
-            gsap.fromTo(
-                all("[data-pd-item]", group),
-                { opacity: 0, y: 30 },
-                {
-                    opacity: 1,
-                    y: 0,
-                    duration: 0.9,
-                    ease: "power3.out",
-                    stagger: 0.1,
-                    clearProps: "transform",
-                    scrollTrigger: { trigger: group, start: "top 85%", once: true },
-                }
-            );
-        });
-
-        /* ---------- Cinematic image reveals ---------- */
-        var clipFrom = {
-            up: "inset(100% 0% 0% 0%)",
-            left: "inset(0% 100% 0% 0%)",
-            right: "inset(0% 0% 0% 100%)",
-        };
-        all("[data-pd-media]").forEach(function (media) {
-            var dir = media.getAttribute("data-pd-media") || "up";
-            var scale = one(".project-detail-scale", media);
-            var tl = gsap.timeline({ scrollTrigger: { trigger: media, start: "top 88%", once: true } });
-
-            tl.fromTo(media, { clipPath: clipFrom[dir] || clipFrom.up }, { clipPath: "inset(0% 0% 0% 0%)", duration: 1.3, ease: "expo.inOut" }, 0);
-            if (scale) {
-                /* clearProps hands the transform back to the CSS hover zoom */
-                tl.fromTo(scale, { scale: 1.2 }, { scale: 1, duration: 1.8, ease: "power3.out", clearProps: "transform" }, 0);
-            }
-        });
-
-        /* ---------- Subtle parallax inside image frames ---------- */
-        all("[data-pd-parallax]").forEach(function (layer) {
-            var speed = parseFloat(layer.getAttribute("data-pd-speed")) || 5;
-            gsap.fromTo(
-                layer,
-                { yPercent: -speed },
-                {
-                    yPercent: speed,
-                    ease: "none",
-                    scrollTrigger: { trigger: layer.parentElement, start: "top bottom", end: "bottom top", scrub: true },
-                }
-            );
-        });
-
-        /* ---------- Previous / next: image drifts in as it enters ---------- */
-        all("[data-pd-pager-media]").forEach(function (m) {
-            gsap.fromTo(
-                m,
-                { scale: 1.15 },
-                {
-                    scale: 1,
-                    duration: 1.8,
-                    ease: "power3.out",
-                    clearProps: "transform",
-                    scrollTrigger: { trigger: m, start: "top 90%", once: true },
-                }
-            );
-        });
+    /* Wait for fonts so line breaks are measured with the real typefaces */
+    var fontsReady =
+        document.fonts && document.fonts.ready
+            ? document.fonts.ready
+            : Promise.resolve();
+    fontsReady.then(function () {
+        build(true);
     });
 
-    /* Reduced motion: nothing is hidden (the CSS only hides content when motion is allowed). */
+    /* Re-split on width changes only (mobile address bars fire height-only resizes) */
+    var lastWidth = window.innerWidth;
+    var resizeTimer;
+    window.addEventListener("resize", function () {
+        clearTimeout(resizeTimer);
+        resizeTimer = setTimeout(function () {
+            if (!introPlayed || window.innerWidth === lastWidth) return;
+            lastWidth = window.innerWidth;
+            teardown();
+            build(false);
+            ScrollTrigger.refresh();
+        }, 250);
+    });
 
-    /* Lazy images shift layout as they load; refresh once everything has settled. */
+    /* 4. Image masking: the gallery and the film open like a window as they scroll into view */
+    qsa("[data-pd-mask]").forEach(function (stage) {
+        gsap.fromTo(
+            stage,
+            { clipPath: "inset(14% 10% 14% 10%)" },
+            {
+                clipPath: "inset(0% 0% 0% 0%)",
+                ease: "none",
+                scrollTrigger: {
+                    trigger: stage,
+                    start: "top 92%",
+                    end: "top 35%",
+                    scrub: true,
+                },
+            },
+        );
+    });
+
+    /* Images change layout once loaded */
     window.addEventListener("load", function () {
         ScrollTrigger.refresh();
     });
