@@ -49,6 +49,13 @@ body {
     outline: 2px solid var(--champagne);
     outline-offset: 4px;
 }
+#about,
+#services,
+#projects,
+#journal,
+#contact {
+    scroll-margin-top: calc(var(--nav-h) + 1rem);
+}
 
 /* ==========================================================================
    Buttons (touch targets are at least 54px tall)

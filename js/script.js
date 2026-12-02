@@ -30,6 +30,11 @@
     const hero = $("[data-hero]");
     const nav = $("[data-nav]");
     if (!hero) return;
+    const anchorOffset = () => {
+        const navHeight =
+            parseFloat(getComputedStyle(root).getPropertyValue("--nav-h")) || 0;
+        return -(navHeight + 16);
+    };
 
     const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
     const hasGsap = window.gsap && window.ScrollTrigger;
@@ -115,8 +120,14 @@
         : null;
     if (initialHashTarget) {
         requestAnimationFrame(() => {
-            if (lenis) lenis.scrollTo(initialHashTarget, { immediate: true });
-            else initialHashTarget.scrollIntoView();
+            if (lenis) {
+                lenis.scrollTo(initialHashTarget, {
+                    immediate: true,
+                    offset: initialHashTarget.id === "home" ? 0 : anchorOffset(),
+                });
+            } else {
+                initialHashTarget.scrollIntoView();
+            }
         });
     }
 
@@ -285,7 +296,7 @@
                 $(cue.getAttribute("href")) || hero.nextElementSibling;
             if (!target) return;
             e.preventDefault();
-            if (lenis) lenis.scrollTo(target, { duration: 1.4 });
+            if (lenis) lenis.scrollTo(target, { duration: 1.4, offset: anchorOffset() });
             else target.scrollIntoView({ behavior: "smooth" });
         });
     }
@@ -1279,12 +1290,21 @@
             e.preventDefault();
 
             if (lenis) {
-                lenis.scrollTo(target || 0, { duration: reduce ? 0 : 1.4 });
-            } else {
-                window.scrollTo({
-                    top: target ? target.getBoundingClientRect().top + window.scrollY : 0,
-                    behavior: reduce ? "auto" : "smooth",
+                var navHeight = parseFloat(
+                    getComputedStyle(document.documentElement).getPropertyValue(
+                        "--nav-h",
+                    ),
+                ) || 0;
+                lenis.scrollTo(target || 0, {
+                    duration: reduce ? 0 : 1.4,
+                    offset: target ? -(navHeight + 16) : 0,
                 });
+            } else {
+                if (target) {
+                    target.scrollIntoView({ behavior: reduce ? "auto" : "smooth" });
+                } else {
+                    window.scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" });
+                }
             }
         });
     });
