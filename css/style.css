@@ -442,6 +442,8 @@ body {
     width: 100%;
     height: 100%;
     object-fit: cover;
+    object-position: 64% center;
+    transform: scale(1.08);
 }
 @media (hover: hover) {
     .hero__inset-media:hover .hero__inset-zoom {

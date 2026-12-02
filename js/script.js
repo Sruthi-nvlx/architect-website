@@ -207,7 +207,7 @@
             },
             1.1,
         )
-            .fromTo(insetImg, { scale: 1.35 }, { scale: 1, duration: 1.9 }, 1.1)
+            .fromTo(insetImg, { scale: 1.35 }, { scale: 1.08, duration: 1.9 }, 1.1)
             .fromTo(
                 insetCaption,
                 { opacity: 0, y: 12 },
